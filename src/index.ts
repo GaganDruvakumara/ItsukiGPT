@@ -23,6 +23,9 @@ const app = new App({
     console.log(`Received app mention from <@${event.user}>: ${event.text}`);
     await say(await askGroq(event.text));
   });
+  app.message(/\bRDEs?\b/i, async ({ say }) => {
+  await say("@U0ALTPA0JES Someone mentioned RDEs!");
+  });
 
   await app.start(process.env.PORT || 3000);
   console.log("EatsukiGPT is running!");
