@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 
 config();
 const groq = new Groq();
-const systemPrompt = readFileSync(".\\src\\system.txt", "utf-8");
+const systemPrompt = readFileSync("./src/system.txt", "utf-8");
 
 const app = new App({
   token: process.env.SLACK_BOT_TOKEN!,
@@ -24,7 +24,7 @@ const app = new App({
     await say(await askGroq(event.text));
   });
   app.message(/\bRDEs?\b/i, async ({ say }) => {
-  await say("@U0ALTPA0JES Someone mentioned RDEs!");
+  await say("@<U0ALTPA0JES> Someone mentioned RDEs!");
   });
 
   await app.start(process.env.PORT || 3000);
