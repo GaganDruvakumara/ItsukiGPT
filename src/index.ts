@@ -1,16 +1,18 @@
 import { App } from "@slack/bolt";
 import { config } from "dotenv";
 import { Groq } from "groq-sdk";
+import { readFileSync } from "node:fs";
 
 config();
 const groq = new Groq();
+const systemPrompt = readFileSync(".\\src\\system.txt", "utf-8");
 
 const app = new App({
   token: process.env.SLACK_BOT_TOKEN!,
   signingSecret: process.env.SLACK_SIGNING_SECRET!
 });
 
-console.log("Groq key loaded:", !!process.env.GROQ_API_KEY);
+
 (async () => {
   app.event("member_joined_channel", async ({ event, say }) => {
     if(event.channel === process.env.CHANNEL_ID) {
@@ -33,7 +35,7 @@ async function askGroq(prompt: string) {
     messages: [
       {
         role: "system",
-        content: "You are ItsukiGPT, Gagan's personal clanker."
+        content: systemPrompt,
       },
       {
         role: "user",
