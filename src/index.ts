@@ -25,7 +25,7 @@ const app = new App({
     await say(await askGroq(event.text));
   });
   app.message(/\bRDEs?\b/i, async ({ say }) => {
-  await say("@<U0ALTPA0JES> Someone mentioned RDEs!");
+  await say("<@U0ALTPA0JES> Someone mentioned RDEs!");
   });
 
   await app.start(process.env.PORT || 3000);
