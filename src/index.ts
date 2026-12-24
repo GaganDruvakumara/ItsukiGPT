@@ -18,6 +18,9 @@ const app = new App({
     if(event.channel === process.env.CHANNEL_ID) {
       console.log(`User <@${event.user}> joined the channel.`);
       await say(`<@${event.user}> welcome to Gagan's playground!`);
+    } else if(event.channel === process.env.CHANNEL_ID_PC) {
+      console.log(`User <@${event.user}> joined the other channel.`);
+      await say(`<@${event.user}> welcome Gagan's Gremlin Cave! You are now one of his gremlins :>`);
     }
   });
   app.event("app_mention", async ({ event, say }) => {
