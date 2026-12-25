@@ -33,6 +33,15 @@ const app = new App({
   app.message(/\bRDEs?\b/i, async ({ message, say, client }) => {
     await keywordHandler("rde", { message, say, client });
   });
+  app.message(/\bSu+a+\b/i, async ({ message, say, client }) => {
+    await keywordHandler("sua", { message, say, client });
+  });
+  app.message(/\bGoo+d\s+Ki+d\b/i, async ({ message, say, client }) => {
+    await keywordHandler("gk", { message, say, client });
+  });
+  app.message(/\bBri+ck+\b/i, async ({ message, say, client }) => {
+    await keywordHandler("brick", { message, say, client });
+  });
 
   await app.start(process.env.PORT || 3000);
   console.log("EatsukiGPT is running!");
@@ -66,6 +75,36 @@ async function keywordHandler(keyword: string, { message, say, client }: { messa
       channel: message.channel,
       timestamp: message.ts,
       name: "rde"
+    });
+  } else if(keyword === "sua") {
+    await say({
+          text: "<@U0ALTA6A23F> Someone mentioned Sua!",
+          thread_ts: message.ts
+      });
+    await client.reactions.add({
+      channel: message.channel,
+      timestamp: message.ts,
+      name: "sua"
+    });
+  } else if(keyword === "gk") {
+    await say({
+          text: "<@U098EVBAAEN> Someone mentioned Good Kid!",
+          thread_ts: message.ts
+      });
+    await client.reactions.add({
+      channel: message.channel,
+      timestamp: message.ts,
+      name: "joseph-fu"
+    });
+  } else if(keyword === "brick") {
+    await say({
+          text: "<@U07PXU0657B> Someone mentioned Bricks!",
+          thread_ts: message.ts
+      });
+    await client.reactions.add({
+      channel: message.channel,
+      timestamp: message.ts,
+      name: "kate-brick"
     });
   }
 }
