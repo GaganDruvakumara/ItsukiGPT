@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 config();
 const groq = new Groq();
 const systemPrompt = readFileSync("./src/system.txt", "utf-8");
+const systemPromptGift = readFileSync("./src/systemGift.txt", "utf-8");
 
 const app = new App({
   token: process.env.SLACK_BOT_TOKEN!,
@@ -30,10 +31,20 @@ const app = new App({
     var realName = userInfo.user?.profile?.real_name;
     var message = `<@${event.user}> (Display name: ${displayName}, Real name: ${realName}): ${event.text}`;
     await say({
-      text: await askGroq(message),
+      text: await askGroq(message, systemPrompt),
       thread_ts: event.ts
     })
     });
+  app.command("/send-gift", async ({ command, ack, respond, say }) => {
+    await ack();
+    await respond({
+      text: "ur message sent!"
+    });
+    await say({
+      text: "Command: " + command.text
+    });
+    parseGift(command.text);
+  });
   app.message(/\bRDEs?\b/i, async ({ message, say, client }) => {
     await keywordHandler("rde", { message, say, client });
   });
@@ -52,13 +63,13 @@ const app = new App({
 })();
 
 
-async function askGroq(prompt: string) {
+async function askGroq(prompt: string, system: string) {
   const response = await groq.chat.completions.create({
     model: "openai/gpt-oss-20b",
     messages: [
       {
         role: "system",
-        content: systemPrompt,
+        content: system,
       },
       {
         role: "user",
@@ -111,4 +122,8 @@ async function keywordHandler(keyword: string, { message, say, client }: { messa
       name: "kate-brick"
     });
   }
+}
+
+async function parseGift(command: string) {
+  console.log(command);
 }
