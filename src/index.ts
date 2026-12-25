@@ -44,9 +44,11 @@ const app = new App({
       });
     } else {
       var prompt = JSON.stringify({...giftInfo, message: command.text});
-      const response = await askGroq(prompt, systemPromptGift);
+      const response = JSON.parse(await askGroq(prompt, systemPromptGift));
+      var message = response.introduction + `\n> ${command.text}\n` + response.reaction;
+      sendDM(giftInfo.recipentInfo.userId, message);
       await respond({
-        text: `Gift sent to <@${giftInfo.recipentInfo.userId}>!\n` + response
+        text: `Gift note sent to <@${giftInfo.recipentInfo.userId}>!`
       });
     }
   });
@@ -70,7 +72,8 @@ const app = new App({
 
 async function askGroq(prompt: string, system: string) {
   const response = await groq.chat.completions.create({
-    model: "openai/gpt-oss-20b",
+    model: "openai/gpt-oss-120b",
+    temperature: 0.7,
     messages: [
       {
         role: "system",
@@ -148,4 +151,12 @@ async function parseGift(text: string, senderId: string, client: any) {
     
     return { senderInfo, recipentInfo };
   }
+}
+
+async function sendDM(userId: string, message: string) {
+  const dm = app.client.conversations.open({ users: userId });
+  await app.client.chat.postMessage({
+    channel: (await dm).channel?.id,
+    text: message
+  });
 }
