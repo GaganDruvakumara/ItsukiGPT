@@ -37,15 +37,16 @@ const app = new App({
     });
   app.command("/send-gift", async ({ command, ack, respond, client }) => {
     await ack();
-    var parsedGift = parseGift(command.text, command.user_id, client);
+    var parsedGift = await parseGift(command.text, command.user_id, client);
     if(parsedGift === null) {
       await respond({
         text: "You didn't mention a recipient or mentioned more than one."
       });
     } else {
       await respond({
-        text: `Gift sent to <@${parsedGift.recipentInfo}>!`
+        text: `Gift sent to <@${parsedGift.recipentInfo.userId}>!`
       });
+      console.log(parsedGift);
     }
   });
   app.message(/\bRDEs?\b/i, async ({ message, say, client }) => {
@@ -129,10 +130,14 @@ async function keywordHandler(keyword: string, { message, say, client }: { messa
 
 async function getUserInfo(userId: string, client: any) {
   const userInfo = await client.users.info({ user: userId });
-  var username = userInfo.user.
+  var displayName = userInfo.user.profile.display_name || userInfo.user.real_name;
+  var realName = userInfo.user.real_name;
+  var pfpUrl = userInfo.user.profile.image_512;
+  var pronouns = userInfo.user.profile.pronouns || "";
+  return { userId, displayName, realName, pfpUrl, pronouns };
 }
 
-function parseGift(text: string, senderId: string, client: any) {
+async function parseGift(text: string, senderId: string, client: any) {
   var splitText = text.match(/<@([^|<>]+)\|([^|<>]+)>/); // sum regex stuff that I barely understand :sob:
   if(!splitText) return null;
   else {
