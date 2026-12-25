@@ -40,7 +40,7 @@ const app = new App({
     var giftInfo = await parseGift(command.text, command.user_id, client);
     if(giftInfo === null) {
       await respond({
-        text: "You didn't mention a recipient or mentioned more than one."
+        text: "You didn't mention a recipient."
       });
     } else {
       var prompt = JSON.stringify({...giftInfo, message: command.text});
@@ -48,7 +48,6 @@ const app = new App({
       await respond({
         text: `Gift sent to <@${giftInfo.recipentInfo.userId}>!\n` + response
       });
-      console.log(giftInfo);
     }
   });
   app.message(/\bRDEs?\b/i, async ({ message, say, client }) => {
