@@ -23,10 +23,14 @@ const app = new App({
       await say(`<@${event.user}> welcome Gagan's Gremlin Cave! You are now one of his gremlins :>`);
     }
   });
-  app.event("app_mention", async ({ event, say }) => {
+  app.event("app_mention", async ({ event, say, client }) => {
     console.log(`Received app mention from <@${event.user}>: ${event.text}`);
+    var userInfo = await client.users.info({ user: event.user! });
+    var displayName = userInfo.user?.profile?.display_name;
+    var realName = userInfo.user?.profile?.real_name;
+    var message = `<@${event.user}> (Display name: ${displayName}, Real name: ${realName}): ${event.text}`;
     await say({
-      text: await askGroq(event.text),
+      text: await askGroq(message),
       thread_ts: event.ts
     })
     });
