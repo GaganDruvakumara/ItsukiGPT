@@ -156,7 +156,7 @@ async function parseGift(text: string, senderId: string, client: any) {
 async function sendDM(userId: string, message: string) {
   const dm = app.client.conversations.open({ users: userId });
   await app.client.chat.postMessage({
-    channel: (await dm).channel?.id,
+    channel: (await dm).channel?.id!,
     text: message
   });
 }
