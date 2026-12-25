@@ -37,16 +37,18 @@ const app = new App({
     });
   app.command("/send-gift", async ({ command, ack, respond, client }) => {
     await ack();
-    var parsedGift = await parseGift(command.text, command.user_id, client);
-    if(parsedGift === null) {
+    var giftInfo = await parseGift(command.text, command.user_id, client);
+    if(giftInfo === null) {
       await respond({
         text: "You didn't mention a recipient or mentioned more than one."
       });
     } else {
+      var prompt = JSON.stringify({...giftInfo, message: command.text});
+      const response = await askGroq(prompt, systemPromptGift);
       await respond({
-        text: `Gift sent to <@${parsedGift.recipentInfo.userId}>!`
+        text: `Gift sent to <@${giftInfo.recipentInfo.userId}>!\n` + response
       });
-      console.log(parsedGift);
+      console.log(giftInfo);
     }
   });
   app.message(/\bRDEs?\b/i, async ({ message, say, client }) => {
