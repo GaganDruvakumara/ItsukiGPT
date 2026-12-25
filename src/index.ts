@@ -25,7 +25,6 @@ const app = new App({
     }
   });
   app.event("app_mention", async ({ event, say, client }) => {
-    console.log(`Received app mention from <@${event.user}>: ${event.text}`);
     var userInfo = await client.users.info({ user: event.user! });
     var displayName = userInfo.user?.profile?.display_name;
     var realName = userInfo.user?.profile?.real_name;
@@ -45,7 +44,7 @@ const app = new App({
     } else {
       var prompt = JSON.stringify({...giftInfo, message: command.text});
       const response = JSON.parse(await askGroq(prompt, systemPromptGift));
-      var message = response.introduction + `\n> ${command.text}\n` + response.reaction;
+      var message = response.introduction + `\n> ${command.text}\n` + response.reaction + `\n\nFrom <@${giftInfo.senderInfo.userId}>`;
       await sendDM(giftInfo.recipentInfo.userId, message);
       await respond({
         text: `Gift note sent to <@${giftInfo.recipentInfo.userId}>!\n${message}`
