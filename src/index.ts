@@ -46,7 +46,7 @@ const app = new App({
       var prompt = JSON.stringify({...giftInfo, message: command.text});
       const response = JSON.parse(await askGroq(prompt, systemPromptGift));
       var message = response.introduction + `\n> ${command.text}\n` + response.reaction;
-      sendDM(giftInfo.recipentInfo.userId, message);
+      await sendDM(giftInfo.recipentInfo.userId, message);
       await respond({
         text: `Gift note sent to <@${giftInfo.recipentInfo.userId}>!\n${message}`
       });
