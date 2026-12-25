@@ -25,10 +25,13 @@ const app = new App({
   });
   app.event("app_mention", async ({ event, say }) => {
     console.log(`Received app mention from <@${event.user}>: ${event.text}`);
-    await say(await askGroq(event.text));
-  });
-  app.message(/\bRDEs?\b/i, async ({ say }) => {
-  await say("<@U0ALTPA0JES> Someone mentioned RDEs!");
+    await say({
+      text: await askGroq(event.text),
+      thread_ts: event.ts
+    })
+    });
+  app.message(/\bRDEs?\b/i, async ({ message, say, client }) => {
+    await keywordHandler("rde", { message, say, client });
   });
 
   await app.start(process.env.PORT || 3000);
@@ -51,4 +54,18 @@ async function askGroq(prompt: string) {
     ]
   });
   return response.choices[0]?.message.content ?? "";
+}
+
+async function keywordHandler(keyword: string, { message, say, client }: { message: any, say: any, client: any }) {
+  if(keyword === "rde") {
+    await say({
+          text: "<@U0ALTPA0JES> Someone mentioned RDEs!",
+          thread_ts: message.ts
+      });
+    await client.reactions.add({
+      channel: message.channel,
+      timestamp: message.ts,
+      name: "rde"
+    });
+  }
 }
