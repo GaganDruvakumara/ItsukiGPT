@@ -48,7 +48,7 @@ const app = new App({
       var message = response.introduction + `\n> ${command.text}\n` + response.reaction;
       sendDM(giftInfo.recipentInfo.userId, message);
       await respond({
-        text: `Gift note sent to <@${giftInfo.recipentInfo.userId}>!`
+        text: `Gift note sent to <@${giftInfo.recipentInfo.userId}>!\n${message}`
       });
     }
   });
