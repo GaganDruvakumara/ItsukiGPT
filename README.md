@@ -11,7 +11,7 @@ This is Itsuki Nakano, my Slackbot
 - Welcome messages
 - Talk to her
 - When someone mentions RDEs, Sua, Good Kid, or bricks, she pings the respective enthusiast
-- She can be the messenger of your gift messages
+- She can be the messenger of your gift notes
 
 ## Useage
 
@@ -19,7 +19,7 @@ You can talk to her by pinging her, and she will reply in the thread<br>
 Example:
 > **@ItsukiGPT** Why do you eat so much cake eatsuki?
 
-You can send gift messages with /send-gift and mentioning your recipient anywhere in your message<br>
+You can send gift notes with /send-gift and mentioning your recipient anywhere in your message<br>
 Example:
 > /send-gift Merry Christmas **@Anson Chung**!
 
