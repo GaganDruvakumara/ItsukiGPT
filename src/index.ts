@@ -146,7 +146,7 @@ async function keywordHandler(keyword: string, { message, say, client }: { messa
     });
   } else if(keyword === "bricked") {
     await say({
-          text: "<@U098EVBAAEN> someone said they're bricked :fear:",
+          text: "<@U098EVBAAEN>! <@" + message.user.id + "> said they're bricked :fear:",
           thread_ts: message.ts
       });
     await client.reactions.add({
