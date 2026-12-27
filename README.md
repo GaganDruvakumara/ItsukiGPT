@@ -4,12 +4,25 @@ This is Itsuki Nakano, my Slackbot
 
 ## Features
 
+- She's a tsundere
 - Welcome messages
-- AI responses on ping
-- When someone mentions RDEs, it pings me
+- Talk to her
+- When someone mentions RDEs, Sua, Good Kid, or bricks, she pings the respective enthusiast
+- She can be the messenger of your gift messages
 
-The AI feature runs on groq
+## Useage
 
-## Demo
+You can talk to her by pinging her, and she will reply in the thread
+Example:
+> **@ItsukiGPT** Why do you eat so much cake eatsuki?
+
+You can send gift messages with /send-gift and mentioning your recipient anywhere in your message
+Example:
+> /send-gift Merry Christmas **@Anson Chung**!
+
+## Demo channel
 
 [Channel Link](https://hackclub.enterprise.slack.com/archives/C0CTZQ76QF8)
+
+
+AI features use Groq
