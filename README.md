@@ -15,11 +15,11 @@ This is Itsuki Nakano, my Slackbot
 
 ## Useage
 
-You can talk to her by pinging her, and she will reply in the thread
+You can talk to her by pinging her, and she will reply in the thread<br>
 Example:
 > **@ItsukiGPT** Why do you eat so much cake eatsuki?
 
-You can send gift messages with /send-gift and mentioning your recipient anywhere in your message
+You can send gift messages with /send-gift and mentioning your recipient anywhere in your message<br>
 Example:
 > /send-gift Merry Christmas **@Anson Chung**!
 
