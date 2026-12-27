@@ -66,6 +66,9 @@ const app = new App({
   app.message(/\bBri+ck+s+\b/i, async ({ message, say, client }) => {
     await keywordHandler("bricks", { message, say, client });
   });
+  app.message(/\bBri+ck+ed+\b/i, async ({ message, say, client }) => {
+    await keywordHandler("bricked", { message, say, client });
+  });
 
   await app.start(process.env.PORT || 3000);
   console.log("EatsukiGPT is running!");
@@ -140,6 +143,16 @@ async function keywordHandler(keyword: string, { message, say, client }: { messa
       channel: message.channel,
       timestamp: message.ts,
       name: "katebricks"
+    });
+  } else if(keyword === "bricked") {
+    await say({
+          text: "<@U098EVBAAEN> someone said they're bricked :fear:",
+          thread_ts: message.ts
+      });
+    await client.reactions.add({
+      channel: message.channel,
+      timestamp: message.ts,
+      name: "joseph-fu"
     });
   }
 }
