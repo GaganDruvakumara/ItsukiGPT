@@ -27,5 +27,5 @@ Example:
 
 [Channel Link](https://hackclub.enterprise.slack.com/archives/C0CTZQ76QF8)
 
-
+<br>
 AI features use Groq
