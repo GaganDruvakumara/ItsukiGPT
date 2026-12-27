@@ -1,6 +1,8 @@
 # ItsukiGPT
 
 This is Itsuki Nakano, my Slackbot
+<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/8dc1cc00-c859-4587-a0d3-a267c62290c4" />
+
 
 ## Features
 
